@@ -11,6 +11,15 @@ Two ways to estimate freight shipping time: a closed-form equation and a discret
 | `run_des_shipping.py` | Draws random shipment parameters, runs `simulate_shipment()` for each, prints one example event log and summary stats, and plots time and cost histograms. |
 
 ## Setup
+First, download the files. Either click the green **Code** button on the repository page and choose **Download ZIP** (then unzip it), or clone it with git:
+
+```bash
+git clone https://github.com/jmorris335/ISE390_simulations.git
+cd ISE390_simulations
+```
+
+*To learn more, see GitHub's guide to [cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository).*
+
 To run the files you'll need to download the libraries [Numpy](https://numpy.org), [Matplotlib](https://matplotlib.org), and [SimPy](https://simpy.readthedocs.io). You can do so by running the following script in your terminal.
 
 ```bash
@@ -32,6 +41,9 @@ or
 
 ## Example for Known Distribution Simulation
 ```python
+import numpy as np
+from shipping_time import shipping_time
+
 rng = np.random.default_rng(0)
 n = 10000
 
@@ -63,3 +75,7 @@ Units are km, hours, litres, m³ and dollars. Cost is fuel + driver wages (on-du
 
 You should get a plot out similar to the following:
 ![](./media/DES_output.png)
+
+## Disclaimer
+
+Parts of the code and documentation in this folder were written using Claude Opus 5.5. The models and default parameters are simplified for teaching and are not calibrated to real shipping data.
